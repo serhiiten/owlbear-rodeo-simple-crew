@@ -7,7 +7,7 @@ import { readRoom, applyOps, bytes, fieldKey, secKey, CFG } from '../ext/lib/sto
 const wait = ms => new Promise(ok => setTimeout(ok, ms))
 const start = (...ops) => ops.reduce((m, o) => ({ ...m, ...applyOps(m, [o], 'zero') }), applyOps({}, [{ type: 'cfg', t: 'classic' }], 'zero'))
 function table(meta = start()) {
-  const t = { meta, cbs: new Set(), ack: {}, drop: 0, limit: 0, writes: 0, delay: 1, gate: null }
+  const t = { meta, cbs: new Set(), ack: {}, drop: 0, limit: 0, writes: 0, log: [], delay: 1, gate: null }
   t.client = (o = {}) => {
     const id = o.w, errors = [], OBR = { room: {
       getMetadata: async () => { await wait(t.delay); return structuredClone(t.meta) },
@@ -16,7 +16,7 @@ function table(meta = start()) {
         if (t.limit > 0) { t.limit--; throw { error: { name: 'RateLimitHit', message: 'Too many requests' } } }
         t.writes++
         if (t.drop > 0) { t.drop--; return }
-        t.meta = { ...t.meta, ...structuredClone(p) }
+        t.meta = { ...t.meta, ...structuredClone(p) }; t.log.push(structuredClone(p))
         const m = structuredClone(t.meta); setTimeout(() => t.cbs.forEach(f => f(m)), 5)
         if (t.ack[id]) await wait(t.ack[id])   // Owlbear відповів пізніше, ніж прийшла подія
       },
@@ -47,8 +47,9 @@ test('двоє водночас міняють різні лічильники: 
 })
 test('однаковий r із різним w: загублений «+» накладається ще раз, рівно +2', async () => {
   const t = table(), [a, b] = await t.pair(); t.collide(); a.push(inc('heat')); b.push(inc('heat'))
-  await wait(20); assert.equal(t.f('heat'), 1, 'один затер другого'); assert.equal(t.meta[fieldKey('heat')].r, 1)
-  await wait(200); assert.deepEqual([t.f('heat'), a.f('heat'), b.f('heat')], [2, 2, 2]); assert.deepEqual([...a.errors, ...b.errors], [])
+  // мить, коли один затер другого, дивимося в журналі записів, а не за годинником: на повільній машині повтор приходить раніше за перевірку
+  await wait(220); const k = fieldKey('heat'); assert.deepEqual(t.log.slice(0, 2).map(p => [p[k].f, p[k].r]), [[1, 1], [1, 1]], 'один затер другого'); assert.notEqual(t.log[0][k].w, t.log[1][k].w)
+  assert.deepEqual([t.f('heat'), a.f('heat'), b.f('heat')], [2, 2, 2]); assert.deepEqual([...a.errors, ...b.errors], [])
 })
 test('те саме, коли поверх уже встигли записати ще раз', async () => {
   const t = table(), [a, b] = await t.pair(); t.collide(); a.push(inc('heat')); b.push(inc('heat')); await wait(20)
