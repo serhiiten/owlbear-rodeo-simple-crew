@@ -1,0 +1,210 @@
+/* Вигляд затверджено автором 2026-12-24 (макет В). Два дизайни × дві теми, кольори — змінними. */
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:transparent;overflow:hidden}
+[hidden]{display:none!important}
+.sc{width:100%;display:flex;flex-direction:column;position:relative;overflow:hidden;color:var(--i);background:var(--g);font-family:var(--f);line-height:1.3;text-align:left;font-variant-numeric:lining-nums}
+.sc.shelf{position:absolute}.sc:focus{outline:0}
+.sc button,.sc input,.sc textarea{font:inherit;font-variant-numeric:lining-nums;color:inherit}
+.sc button{cursor:pointer}
+.sc :focus-visible{outline:3px solid var(--foc);outline-offset:1px}
+.sc svg{fill:none;stroke-linecap:round;stroke-linejoin:round}
+header,.deco,.warns,footer{flex:none}
+.warns{max-height:160px;overflow-y:auto;scrollbar-width:thin}
+header{min-height:44px;display:flex;align-items:center;gap:2px;padding:0 6px 0 14px;background:var(--hb);color:var(--hi)}
+/* довга назва ватаги переноситься; fitTitle зменшує шрифт, а далі п'ять рядків (сто звичайних знаків) і прокрутка */
+.sc header b{flex:1;font:var(--tf);line-height:1.3;overflow-wrap:anywhere;hyphens:auto;max-height:96px;padding:2px 0;margin:1px 0;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:currentColor transparent}
+.sc header b small{font:600 14px/1.2 var(--f);opacity:.85}.sc.funk header b small{font-size:13px}   /* тип ватаги */
+.ib{width:32px;height:32px;flex:none;border:0;background:none;padding:0;display:grid;place-items:center;border-radius:var(--br)}
+.ib:hover:not(:disabled){background:color-mix(in srgb,currentColor 18%,transparent)}
+.ib svg{width:18px;height:18px;stroke:currentColor;stroke-width:2}
+.ib.s{width:26px;height:26px}.ib.s svg{width:14px;height:14px}
+.sc .ib:disabled,.sc .b:disabled{opacity:.45;cursor:default}
+.deco{background:var(--hb)}.deco:empty{display:none}
+.deco svg{display:block;width:100%;height:12px}
+.warn{padding:9px 12px;border-bottom:var(--bb);font-weight:700;font-size:14px;background:var(--on);color:var(--oni)}
+.warn .b{margin-top:8px;color:var(--i)}.warn .b:hover{color:var(--g)}
+
+.b{min-height:32px;padding:0 12px;border:var(--bb);background:var(--bg2);border-radius:var(--br)}
+.sc .b{font-weight:700;font-size:14px}
+.b:hover:not(:disabled){background:var(--i);color:var(--g)}
+.b.pri{background:var(--i);color:var(--g)}.b.pri:hover{opacity:.82}
+.b.w{width:100%;min-height:36px}
+.bt{display:flex;gap:8px}.bt .b{flex:1;padding:0 4px}
+.pick{display:flex;gap:6px}
+.pick button{flex:1;min-height:32px;padding:0 4px;border:var(--bb);background:var(--bg2);border-radius:var(--br)}
+.sc .pick button{font-weight:700;font-size:14px}
+.pick button[aria-pressed=true]{background:var(--i);color:var(--g)}
+.set{border-bottom:var(--bb);padding:12px;display:grid;gap:10px;font-size:15px;flex:0 1 auto;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--i) transparent}
+.set p{margin:0}
+.lr span{display:block;font-size:13px;margin-bottom:3px}
+.back{display:flex;flex-wrap:wrap;gap:6px}.back .b{overflow-wrap:anywhere;padding-block:4px;max-width:100%}
+.srd{font-size:12px;line-height:1.25;overflow-wrap:anywhere}
+label.ln{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px}
+input[type=checkbox]{appearance:none;width:40px;height:22px;flex:none;margin:0;border:var(--bb);border-radius:11px;background:var(--bg2);position:relative;cursor:pointer}
+input[type=checkbox]::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:var(--i);left:3px;top:3px}
+input[type=checkbox]:checked{background:var(--i)}input[type=checkbox]:checked::after{left:21px;background:var(--g)}
+footer{padding:8px 12px;border-top:var(--sep)}
+
+.scr{flex:0 1 auto;min-height:0;max-height:470px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--i) transparent;padding:4px 12px 10px}
+/* налаштування відкрито: рядкам лишаємо місце, решту ділимо прокруткою */
+.set:not([hidden])~.scr{flex:1 0 auto;max-height:206px}
+/* смуга прокрутки (її вмикає fitList) стає на місце правого поля, а не звужує рядки */
+.scr[style*=auto]{padding-right:3px}
+/* низьке вікно: і налаштуванням, і рядкам лишається видима смуга, решту дає прокрутка */
+.low .set:not([hidden]){min-height:88px}
+.low .set:not([hidden])~.scr{flex:1 1 72px;min-height:72px}
+.sc.low header b{max-height:58px}   /* назва й тип по сто знаків гортаються, а панелі лишається місце */
+.mini{display:grid;grid-template-columns:104px 1fr auto;gap:6px;align-items:center;min-height:32px}
+.lb{font-weight:700;font-size:var(--ls);padding:2px 0}
+.nm.long{hyphens:auto;overflow-wrap:anywhere}
+/* довга назва стоїть над лічильником на всю ширину */
+.nm.tall{grid-column:1/-1;padding:6px 0 0}.tall~.pips{grid-column:1/3}.tall~.tr{grid-column:1/-1}
+.pips{display:flex;gap:1.5px;align-items:center}
+.p{flex:1;height:17px;max-width:24px;border:1.5px solid var(--i);background:var(--bg2);padding:0;border-radius:var(--pr);display:block}
+button.p:hover:not(:disabled){background-image:linear-gradient(var(--hov),var(--hov))}
+.p.on{background-color:var(--pf)}
+.p.lock{border-style:dashed;opacity:.35}.sc .p.lock{cursor:default}
+.p.gs{margin-left:4px}
+.p.rd{flex:none;width:16px;height:16px;border-radius:50%}
+.p.sq{flex:none;width:17px;height:17px;border-radius:calc(var(--pr)*.6)}
+.funk .p:not(.rd):not(.sq){transform:skewX(-14deg)}
+/* годинник: у компактному вікні й на аркуші */
+.dial{width:48px;height:48px;flex:none;display:block;margin:2px 0}.pane .dial{width:88px;height:88px}
+.hit{cursor:pointer;fill:transparent}.hit:hover{fill:var(--hov)}
+.tr{grid-column:2/-1;display:flex;align-items:center;justify-content:space-between;gap:4px}.tr .pips{flex:none}
+.pmx{display:flex}
+.pm{width:24px;height:26px;flex:none;padding:0;border:0;background:none;border-radius:var(--br);display:grid;place-items:center}
+.pm svg{width:15px;height:15px;stroke:currentColor;stroke-width:4}
+.pm:hover:not(:disabled){background:var(--i);color:var(--g)}
+.sc .pm:disabled{opacity:.3;cursor:default}
+.hold{border:var(--bb);background:var(--bg2);border-radius:var(--br);height:24px;padding:0 6px;white-space:nowrap;flex:none}
+.sc .hold{font-weight:700;font-size:12.5px}.sc.funk .hold{font-size:12px}
+.hint{grid-column:1/-1;margin:0 0 4px}
+.hs{margin-left:6px;font-size:13.5px}
+.sh.on{background:var(--i);color:var(--g)}.sc .sh.on:hover{background:var(--i);opacity:.82}.sc .sh.on svg{fill:currentColor}
+.rule{border-top:var(--sl);margin:6px 0 4px}
+.none{margin:0;padding:14px 0;text-align:center}
+.start{padding:12px 2px 6px;display:grid;gap:10px}
+.start .b{min-height:58px;text-align:left;padding:8px 12px}.sc .start small{display:block;font-weight:500;font-size:13px}
+
+/* ---------- аркуш 840 px (макет, вигляд «великий») ---------- */
+.big{height:578px}
+.big .set{grid-template-columns:1fr 1fr;align-items:end;max-height:45%}.big .set p,.big .srd{grid-column:1/-1}
+.cols{flex:1;min-height:0;display:grid;grid-template-columns:290px 1fr;grid-template-rows:minmax(0,1fr)}
+.pane{overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--i) transparent;padding:4px 12px 10px}
+.left{border-right:var(--bb)}
+.right{display:flex;flex-direction:column;min-height:0}.panel{flex:1;min-height:0}
+/* місце смуги прокрутки зайняте завжди: інакше квадрати мапи звужувалися б, щойно вона з'явиться */
+.big .panel{scrollbar-gutter:stable;padding-right:2px}
+.tabs{display:flex;flex:none;border-bottom:var(--bb);padding:0 6px}
+.sc .tabs button{flex:1 1 auto;min-height:38px;border:0;background:none;padding:0 4px;font-weight:700;font-size:14px;opacity:.8;border-bottom:4px solid transparent}
+.sc .tabs button:hover{opacity:1}.sc .tabs button[aria-selected=true]{opacity:1;border-bottom-color:var(--pf)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 26px;align-items:start}
+.add{margin-top:8px}
+
+.sc input[type=text],.sc input[type=number],.sc textarea{width:100%;height:36px;padding:0 10px;font-size:16px;border:var(--bb);background:var(--bg2);border-radius:var(--ir)}
+.sc textarea{height:auto;min-height:64px;max-height:min(200px,40vh);padding:6px 10px;resize:none;line-height:1.25;display:block;field-sizing:content;overflow-wrap:anywhere}
+.sc ::placeholder{color:currentColor;opacity:.65}
+form{display:grid;gap:8px;padding:10px 0}
+.sc label.ln input[type=number]{width:76px}
+
+.pane .pips{gap:3px}.pane .p:not(.sq):not(.rd){height:22px;border-width:2px}.pane .p.gs{margin-left:7px}.pane .p.rd{width:20px;height:20px;border-width:2px}.pane .p.sq{border-width:2px}
+.ct{padding:7px 0 9px;border-bottom:var(--sl)}
+/* назва, якій тісно в рядку, забирає його весь, а число й кнопки стають під нею */
+.ch{display:flex;flex-wrap:wrap;align-items:center;gap:2px;min-height:28px}
+.ch .lb{overflow-wrap:anywhere;hyphens:auto}
+.sc button.lb{border:0;background:none;padding:2px 0;font-weight:700;text-align:left;font-size:var(--ls);border-radius:3px}
+.sc button.lb:hover,.sc .inf button:hover{text-decoration:underline;text-underline-offset:3px}
+.ch .v{margin:0 auto 0 8px;font-weight:700}.ch .lb+.v:empty{margin-left:0}.ch .v small{font-weight:500;opacity:.8;font-size:.86em}
+.ch .pick{width:170px}
+.sub{display:flex;align-items:center;gap:2px;font-size:14px;margin-top:3px}.sub span{margin-right:auto}
+.ct .hint{margin:7px 0 0}
+.sc .sure{font-weight:800;font-size:18px;line-height:1}
+.tl{display:flex;align-items:center;flex:none;margin-left:auto}.co .hold{margin-right:4px}
+/* у шрифті Alegreya SC, який ми веземо, немає кирилиці: капітель заголовків робить сам браузер */
+.classic .h,.classic .cell.lair .cn{font-variant-caps:small-caps}
+.sc .hold.on{background:var(--i);color:var(--g)}
+
+.co{padding:9px 0;border-bottom:var(--sl)}
+.sc h4{margin:0;font:var(--nf);overflow-wrap:anywhere;hyphens:auto}
+.co p,.it p{margin:1px 0 0;font-size:14px;line-height:1.25;overflow-wrap:anywhere;hyphens:auto}.funk .co p,.funk .it p{font-size:13px}
+.harm{display:flex;gap:4px;margin-top:7px}
+.sc .harm>*{flex:1 1 auto;min-height:26px;padding:3px 5px;border:2px solid var(--i);background:var(--bg2);border-radius:var(--pr);font-weight:700;font-size:12.5px;line-height:1.1;display:grid;place-items:center}
+.sc .harm .on{background:var(--pf);color:var(--pi)}.sc .harm button:hover:not(.on){background-image:linear-gradient(var(--hov),var(--hov))}
+
+.h{font:var(--hf);margin:12px 0 2px}
+.it{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:var(--sl)}
+.it .pips{padding-top:1px;gap:2px;flex:none}.it .tx{flex:1}
+/* позначки завжди ліворуч; кнопки праворуч угорі, а довгий текст обтікає їх і далі йде на всю ширину */
+.sd{float:right;display:flex;align-items:center;margin:-2px 0 0 6px}.sd .ib,.sd .pm{height:20px}
+/* готові удосконалення: групи у дві колонки, як у буклеті */
+[data-list=up]{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}[data-list=up]>:not(.ug),.ug.wide{grid-column:1/-1}
+.ug{padding:4px 0 8px}.ug h5{margin:0 0 3px;font:var(--nf)}.ug p{margin:0 0 2px;font-size:13px;opacity:.85}.classic .ug h5{font-variant-caps:small-caps}
+.u{display:flex;align-items:center;gap:6px;min-height:24px;font-size:14px;line-height:1.15}.u .pips{gap:2px;flex:none}.u span:last-child{overflow-wrap:anywhere;hyphens:auto}
+.ug.wide{padding-top:0;margin-top:-8px}.funk .u{font-size:13px}
+.pane .u .p.sq{width:16px;height:16px}
+.u .chain{gap:4px}.chain .p{position:relative}.chain .p+.p::after{content:"";position:absolute;right:100%;top:50%;width:6px;margin-right:1px;border-top:2px solid var(--i)}
+.star{width:24px;height:24px;border:0;background:none;padding:0;flex:none}
+.star svg{width:20px;height:20px;stroke:var(--i);stroke-width:2;display:block;margin:auto}.sc .star.on svg{fill:var(--pf)}
+.fs{display:flex;align-items:center;flex:none}.fs b{width:26px;text-align:center}
+.inf{padding:6px 0;border-bottom:var(--sl)}
+.inf small{display:block;font-size:13px;opacity:.85;overflow-wrap:anywhere;hyphens:auto}.sc .inf button,.inf span{font:var(--nf);border:0;background:none;padding:1px 0;text-align:left;overflow-wrap:anywhere;hyphens:auto}
+
+/* мапа */
+.mh{display:flex;align-items:center;gap:12px;padding:6px 0 2px}.mh p{flex:1;margin:0;font-size:13px;line-height:1.25}
+.sz span{display:block;font-size:13px;margin-bottom:2px}.sz .pick{gap:4px}.sc .sz .pick button{width:30px;min-height:28px;flex:none}
+.mapw{position:relative}
+.mapg{display:grid;gap:12px;padding:8px 0}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}.c5{grid-template-columns:repeat(5,1fr)}
+.cell{position:relative;min-height:94px;border:2px solid var(--i);border-radius:var(--cr);background:var(--bg2);display:flex;flex-direction:column}
+.sc .cell>.c{flex:1;display:flex;flex-direction:column;gap:3px;border:0;background:none;padding:4px 3px 26px 4px;text-align:left;border-radius:inherit;font-size:13px;line-height:1.15;touch-action:none;-webkit-user-select:none;user-select:none}
+.cn{font-weight:700;min-height:15px;hyphens:auto;overflow-wrap:anywhere}.cb{hyphens:auto;overflow-wrap:anywhere}
+/* fitCell: слово ширше за квадрат навіть найменшим кеглем — лише тоді його рвемо */
+.cn.whole,.cb.whole{hyphens:none;overflow-wrap:normal}
+button.c:hover .cn:empty::before,button.c:focus-visible .cn:empty::before{content:attr(data-ph);opacity:.6;font-weight:500}
+.own{position:absolute;left:0;bottom:0;width:26px;height:24px;border:0;background:none;padding:0;display:grid;place-items:center;border-radius:var(--br)}
+.own i{width:14px;height:14px;border:2px solid currentColor;border-radius:50%;background:var(--bg2)}
+.cell .ib{position:absolute;right:0;bottom:0;width:26px;height:24px;opacity:.45}.cell .ib:hover,.cell .ib:focus-visible,.cell.lair .ib{opacity:1}.cell .ib svg{width:15px;height:15px}
+.cell.on{background:var(--on);color:var(--oni)}.cell.on .own i{background:currentColor}
+.cell.lair{background:var(--i);color:var(--g);box-shadow:inset 0 0 0 3px var(--i),inset 0 0 0 5px var(--g)}.sc .cell.lair>.c{align-items:center;justify-content:center;text-align:center;padding:9px 5px 30px}.cell.lair .cn{font:var(--hf);max-width:100%}.cell.lair .cb{max-width:100%}.cell.lair .ib{right:5px;bottom:4px}
+.cell.src,.cell.ed{outline:3px solid var(--foc);outline-offset:1px}
+.cell.ed{padding:4px;gap:3px}
+.sc .cell.ed textarea{flex:none;min-height:36px;max-height:none;padding:1px;border:0;border-bottom:2px dashed currentColor;border-radius:0;hyphens:auto;font-size:13px;line-height:1.15;outline:0;background:none}
+.sc .cell.ed textarea[data-c=s]{font-weight:700}.sc .cell.ed textarea[data-c=d]{min-height:44px;flex:1 0 auto}
+.lk{position:absolute;border:0;padding:0;background:none;color:var(--i);z-index:1}
+.lk.r{left:calc(100% + 2px);top:50%;width:12px;height:24px;margin-top:-12px}.lk.d{top:calc(100% + 2px);left:50%;height:12px;width:34px;margin-left:-17px}
+.lk::after{content:"";position:absolute;inset:0;margin:auto;background:var(--i);opacity:0}.lk.r::after{height:7px}.lk.d::after{width:7px}
+button.lk:hover::after{opacity:.45}.lk.on::after,button.lk.on:hover::after{opacity:1}
+.sc .draw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}.draw line{stroke:var(--foc);stroke-width:5}
+
+/* леза «Класики» (автор, 2026-12-24, з буклета): висять на планці, низ скошено, заповнене — суцільне. --bw ширина, --bs скіс, --bt лінія.
+   Клітинка-кнопка ширша за лезо, щоб у нього було легко влучити; ::before — лезо, ::after — підсвітка під мишею */
+.classic{--bw:11px;--bs:5px;--bt:1px;--blade:polygon(-1px 0,calc(100% + 1px) 0,calc(100% + 1px) calc(100% - var(--bs)),100% calc(100% - var(--bs)),0 100%,-1px 100%);--edge:linear-gradient(to bottom right,transparent calc(50% - var(--bt)*1.7),var(--i) calc(50% - var(--bt)*1.7 + .5px)) left bottom/100% var(--bs) no-repeat border-box}
+.classic .pane{--bw:16px;--bs:7px;--bt:1.5px}
+.classic .blades{gap:0;align-items:flex-start}.classic .blades .p+.p{margin-left:-1px}   /* планка без швів між клітинками */
+.classic .blades .p,.classic .pane .blades .p{flex:1;width:auto;height:24px;max-width:16px;border:0;border-top:3px solid var(--i);background:none;position:relative}
+.classic .pane .blades .p{height:32px;max-width:23px}
+.classic .blades .p::before,.classic .blades .p::after{content:"";box-sizing:border-box;position:absolute;left:0;top:0;bottom:0;width:min(100% - 3px,var(--bw))}
+.classic .blades .p::before,.classic :is(.harm>*,.co .hold,[data-a=holdset])::after{border:solid var(--i);border-width:0 var(--bt);background:var(--edge);clip-path:var(--blade)}
+.classic .blades .p::after{clip-path:var(--blade)}
+.classic .blades .p.on::before,.classic :is(.harm .on,.co .hold.on,[data-a=holdset][aria-pressed=true])::after{background:var(--i)}
+.classic .blades button.p:hover::after{background:var(--hov)}
+/* підпис і лезо поруч: стан когорти, броня, вплив */
+.classic .harm,.classic .pick:has([data-a=holdset]){border-top:3px solid var(--i);gap:8px}
+.sc.classic :is(.harm>*,.co .hold,[data-a=holdset]){flex:0 1 auto;display:flex;align-items:center;gap:5px;min-height:28px;height:auto;padding:0;border:0;border-radius:0;background:none;color:var(--i)}
+.classic :is(.harm>*,.co .hold,[data-a=holdset])::after{content:"";box-sizing:border-box;flex:none;align-self:flex-start;width:14px;height:26px;--bs:6px;--bt:1.5px}
+.sc.classic .co .hold{border-top:3px solid var(--i)}
+.sc.classic :is(.harm button,.co button.hold,[data-a=holdset]):hover{text-decoration:underline;text-underline-offset:3px}
+
+/* телефон і вузька вкладка: колонки одна під одною, мапа гортається вбік */
+@media(max-width:700px){
+.big .set,.two{grid-template-columns:1fr}
+.cols{display:block;overflow-y:auto}.cols .pane{overflow-y:visible}.left{border-right:0;border-bottom:var(--bb)}.right{display:block}
+.mh{flex-wrap:wrap}.mh p{flex:1 0 100%}.mapw{overflow-x:auto}.mapg{min-width:526px;padding:8px 4px}
+}
+
+.classic{--f:Alegreya,Georgia,serif;--tf:800 20px/1.4 "Alegreya SC",Alegreya,Georgia,serif;--nf:700 16px/1.15 Alegreya,Georgia,serif;--hf:700 18px/1.2 Alegreya,Georgia,serif;--ls:16px;--br:2px;--ir:2px;--cr:2px;--pr:0px;--bb:2px solid var(--i);--sep:1px solid var(--ln);--sl:1px solid var(--ln);--hov:#8886;--foc:#7a7a7a;--pf:var(--i);--pi:var(--g);--on:var(--i);--oni:var(--g);font-size:15px}
+.classic.light{--g:#fff;--i:#000;--bg2:#fff;--ln:#000;--hb:#000;--hi:#fff}
+.classic.dark{--g:#121212;--i:#f4f4f4;--bg2:#121212;--ln:#5a5a5a;--hb:#000;--hi:#fff}
+.funk{--o:#f58220;--f:Rubik,system-ui,sans-serif;--tf:400 21px/1.4 Shrikhand,Rubik,sans-serif;--nf:700 15px/1.2 Rubik,system-ui,sans-serif;--hf:700 16px/1.2 Rubik,system-ui,sans-serif;--ls:14px;--br:16px;--ir:12px;--cr:12px;--pr:7px;--bb:2px solid var(--i);--sep:0 solid transparent;--sl:1px solid var(--ln);--hov:#f5822066;--foc:#5aa2ff;--pf:var(--o);--pi:#0c2350;--on:var(--o);--oni:#0c2350;font-size:14px;border-radius:22px}
+.funk.light{--g:#fff;--i:#173f86;--bg2:#fff;--hb:#1d4fa3;--hi:#fff;--w:#f58220;--ln:#b9c8e4;border:2px solid #1d4fa3}
+.funk.dark{--g:#0f2a5c;--i:#fff;--bg2:#183a7a;--hb:#f58220;--hi:#0c2350;--w:#fff;--ln:#3a5a98}

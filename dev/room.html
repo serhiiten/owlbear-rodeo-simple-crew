@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="uk">
+<head><meta charset="utf-8"><title>Підробна кімната</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#39424b;font:14px system-ui;color:#fff}
+#bar{position:absolute;left:16px;top:8px;height:40px;background:#222639;border-radius:20px;padding:4px}
+#bar button{width:32px;height:32px;border:0;border-radius:50%;background:#fff2 url(icon.svg) center/20px no-repeat;cursor:pointer}
+#dice{position:absolute;left:16px;top:56px;width:410px;height:480px;background:#222639;border-radius:16px;padding:12px;box-sizing:border-box}
+#clocks{position:absolute;left:442px;top:56px;width:320px;height:552px;background:#2b3142;border-radius:16px;padding:12px;box-sizing:border-box}
+iframe{position:absolute;border:0}iframe.modal{inset:0;width:100%;height:100%;z-index:9}.top #clocks{z-index:5}#toast{position:absolute;bottom:16px;left:40%}</style></head>
+<body><div id="bar"><button id="ext" aria-label="Simple Crew"></button></div><div id="dice">Dice (схема)</div><div id="clocks">Simple Clocks (схема)</div><div id="toast"></div>
+<script>
+// Замінник сторінки Owlbear: кнопка розширення, меню кнопки й вікна-рамки. SDK рамок (fake-sdk.mjs) кличе window.__room.
+const q=new URLSearchParams(location.search),frames=new Map(),listeners=new Set();let menuOpen=false
+sessionStorage.setItem('fake-as',q.get('as')||'gm');sessionStorage.setItem('fake-theme',q.get('theme')||'dark')
+// Owlbear кладе вікна за порядком розширень, і після F5 він інший: ?clocks=top — Simple Clocks лежить над нашим вікном
+if(q.get('clocks')==='top')document.body.classList.add('top')
+if(q.get('reset')==='1')localStorage.removeItem('fake-room')
+// Місце вікна — як у справжньому (вимір 2026-12-24): 16 px до країв сторінки; не влазить — вікно зсувається ліворуч і вгору, далі стискається,
+// а коли знову влазить, вертається на своє місце. Рахує заново після open, setWidth і setHeight. Розмір до 1 — частка сторінки (1 = 100 %).
+// Нова ширина доходить до рамки приблизно за 12 мс, тож виміряне одразу після setWidth — ще стара ширина.
+const M=16,px=(v,all)=>v<=1?v*all:v,later=f=>setTimeout(()=>place(f),12),place=f=>{const W=innerWidth,H=innerHeight,w=Math.min(px(f.want.w,W),W-2*M),h=Math.min(px(f.want.h,H),H-2*M)
+ f.style.cssText=`left:${Math.max(M,Math.min(f.want.x,W-M-w))}px;top:${Math.max(M,Math.min(f.want.y,H-M-h))}px;width:${w}px;height:${h}px`}
+window.__room={calls:[],open(p){this.calls.push(['open',p.id]);this.close(p.id);const f=document.createElement('iframe');f.src=p.url;f.name=p.id
+ f.want={x:p.anchorPosition.left,y:p.anchorPosition.top,w:p.width,h:p.height};place(f);document.body.append(f);frames.set(p.id,f)},
+ close(id){frames.get(id)?.remove();frames.delete(id)},setHeight(id,h){this.calls.push(['h',h]);const f=frames.get(id);if(f){f.want.h=h;later(f)}},setWidth(id,w){this.calls.push(['w',w]);const f=frames.get(id);if(f){f.want.w=w;later(f)}},
+ // modal — завжди над вікнами; Esc поза рамкою закриває його миттєво. Є лише fullScreen: іншого не використовуємо
+ openModal(p){this.calls.push(['modal',p.id]);if(!p.fullScreen)throw new Error('підробна кімната вміє лише fullScreen');this.closeModal(p.id);const f=document.createElement('iframe');f.src=p.url;f.name=p.id;f.className='modal';document.body.append(f)},
+ closeModal(id){document.querySelectorAll('iframe.modal').forEach(f=>f.name===id&&f.remove())},
+ onOpen(cb){listeners.add(cb)},isMenuOpen:()=>menuOpen,setMenu(v){menuOpen=v;listeners.forEach(cb=>cb(v))},toast(t){document.getElementById('toast').textContent=t}}
+addEventListener('resize',()=>frames.forEach(place))
+addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('iframe.modal').forEach(f=>f.remove())})
+// справжній Owlbear вантажить меню кнопки наперед, ще до першого кліку
+const menu=document.createElement('iframe');menu.src='menu.html';menu.style.cssText='left:16px;top:56px;width:1px;height:1px';document.body.append(menu)
+document.getElementById('ext').onclick=()=>__room.setMenu(!menuOpen)
+</script></body></html>

@@ -1,0 +1,6 @@
+node_modules/
+dist/
+logs/
+# збирається з node_modules (npm install → postinstall → tools/build-sdk.mjs)
+ext/sdk.js
+ext/lib/fflate.mjs

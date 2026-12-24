@@ -1,0 +1,25 @@
+{
+  "name": "simple-crew",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Simple Crew: спільний лист ватаги для ігор Forged in the Dark в Owlbear Rodeo.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "postinstall": "node tools/build-sdk.mjs && node tools/sync-config.mjs",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "dev": "node dev-server.mjs",
+    "sdk": "node tools/build-sdk.mjs",
+    "config": "node tools/sync-config.mjs",
+    "bump": "node tools/bump-version.mjs",
+    "build": "node tools/build-pages.mjs",
+    "hooks": "git config core.hooksPath .githooks"
+  },
+  "devDependencies": {
+    "@owlbear-rodeo/sdk": "3.1.0",
+    "esbuild": "^0.28.2",
+    "fflate": "0.8.4"
+  }
+}

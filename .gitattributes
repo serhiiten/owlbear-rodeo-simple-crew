@@ -1,0 +1,2 @@
+# LF скрізь: хук .githooks/pre-push із CRLF не запускається в sh (Linux CI, Git Bash)
+* text=auto eol=lf

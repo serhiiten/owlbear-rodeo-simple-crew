@@ -1,0 +1,6 @@
+{
+  "ns": "io.github.serhiiten.simple-crew",
+  "storagePrefix": "simple-crew-",
+  "pagesBase": "/owlbear-rodeo-simple-crew/",
+  "devPort": 5192
+}

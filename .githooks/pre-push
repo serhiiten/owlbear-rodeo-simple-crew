@@ -1,0 +1,4 @@
+#!/bin/sh
+# Червоний тест — пуш не йде. Увімкнути раз на клон: npm run hooks
+echo "pre-push: npm test"
+npm test || { echo "pre-push: тести червоні, пуш скасовано"; exit 1; }
